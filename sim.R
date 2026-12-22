@@ -2,6 +2,7 @@ setwd("C:/Users/ealger/OneDrive - The Institute of Cancer Research/M/PhD/Trial D
 source("functions.R")
 source("figure_sourcefile.R")
 library(doParallel)
+library(foreach)
 set.seed(11600)
 
 #fixed for simulations

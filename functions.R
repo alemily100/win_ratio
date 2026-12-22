@@ -76,7 +76,7 @@ analysis<- function(n.sample_vec, vec_dlt_rate, vec_response_rate, correlation_p
       dlt == 0 & eff == 1 ~ 100
     ))
   GPC_analysis_response<-BuyseTest(treatment = "dose", endpoint = c("utility", "sufficient_exposure", "ordinal"), threshold=c(0.1, NA, 0.1),
-                                  operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility)
+                                  operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility, trace = 0)
   summary_response<- data.frame(summary(GPC_analysis_response,percentage = FALSE))
   win_response<-sum(summary_response$favorable)
   loss_response<-sum(summary_response$unfavorable)
@@ -90,7 +90,7 @@ analysis<- function(n.sample_vec, vec_dlt_rate, vec_response_rate, correlation_p
       dlt == 0 & eff == 1 ~ 100
     ))
   GPC_analysis_dlt<-BuyseTest(treatment = "dose", endpoint = c("utility", "sufficient_exposure", "ordinal"), threshold=c(0.1, NA, 0.1),
-                                   operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility)
+                                   operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility, trace = 0)
   summary_dlt<- data.frame(summary(GPC_analysis_dlt,percentage = FALSE))
   win_dlt<-sum(summary_dlt$favorable)
   loss_dlt<-sum(summary_dlt$unfavorable)
@@ -104,7 +104,7 @@ analysis<- function(n.sample_vec, vec_dlt_rate, vec_response_rate, correlation_p
       dlt == 0 & eff == 1 ~ 100
     ))
   GPC_analysis_tie<-BuyseTest(treatment = "dose", endpoint = c("utility", "sufficient_exposure", "ordinal"), threshold=c(0.1, NA, 0.1),
-                              operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility)
+                              operator = c(">0", ">0", "<0" ),type=c("c", "b", "c"), data=dataset_utility, trace = 0)
   summary_tie<- data.frame(summary(GPC_analysis_tie,percentage = FALSE))
   win_tie<-sum(summary_tie$favorable)
   loss_tie<-sum(summary_tie$unfavorable)

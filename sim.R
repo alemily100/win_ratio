@@ -1,6 +1,8 @@
 setwd("C:/Users/ealger/OneDrive - The Institute of Cancer Research/M/PhD/Trial Designs/win_ratio")
 source("functions.R")
 source("figure_sourcefile.R")
+library(doParallel)
+library(foreach)
 set.seed(11600)
 
 #fixed for simulations
@@ -23,7 +25,11 @@ pro_scenario[[3]]<-matrix(c(0.059, 0.029, 0.265, 0.382, 0.265, 0.059, 0.029, 0.2
 pro_scenario[[4]]<-matrix(c(0.16, 0.23, 0.37, 0.18, 0.07, 0.059, 0.029, 0.265, 0.382, 0.265), nrow=2, byrow=TRUE) 
 fact_score <- abind(pro_scenario, along = 3)
 
+#Set up parallel
+n_cores <- detectCores()
 
+cluster <- makeCluster(n_cores - 1)
+registerDoParallel(cluster)
 
 
 for (i in 1:4){
@@ -49,10 +55,8 @@ for (i in 1:4){
   
   #saveRDS(sim_input, file = paste0("sim_results/scenario", i,"/simulation_inputs_scenario",i))
   
-  test<-replicate(n.sim,
-                  analysis(n.sample_vec, vec_dlt_rate, vec_efficacy_rate, correlation_pro_exp, correlation_pro_dlt, correlation_dlt_eff,
-                           vec_exposure_shape, vec_exposure_rate, mat_fact,  exposure_threshold),
-                  simplify = FALSE)
+  test<- foreach(i = 1:n.sim, .packages = c("MASS", "BuyseTest", "tidyverse")) %dopar%{analysis(n.sample_vec, vec_dlt_rate, vec_efficacy_rate, correlation_pro_exp, correlation_pro_dlt, correlation_dlt_eff,
+                           vec_exposure_shape, vec_exposure_rate, mat_fact,  exposure_threshold)}
   
   response_priority <-  do.call(rbind, lapply(test, function(x) as.numeric(x[["response"]])))
   dlt_priority <-  do.call(rbind, lapply(test, function(x) as.numeric(x[["dlt"]])))
